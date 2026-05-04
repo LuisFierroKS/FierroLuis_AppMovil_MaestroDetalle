@@ -163,6 +163,7 @@ public class CrudPrestamos extends AppCompatActivity {
         p.setUsuario_cedula(cedula);
         p.setFecha_devolucion_prevista(fecha);
         p.setLibro_id(libroId);
+        p.setEstado("Activo");
 
         apiClient.updatePrestamo(Integer.parseInt(idStr), p, new SimpleCallback("Préstamo actualizado exitosamente"));
     }
