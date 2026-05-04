@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main_prestamos"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="PRÉSTAMOS MÚLTIPLES"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Cédula del Usuario:"
+        android:textStyle="bold" />
+    <EditText
+        android:id="@+id/txtUsuarioCedula"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ej: 1234567890"
+        android:inputType="number" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Fecha Devolución Prevista:"
+        android:textStyle="bold"
+        android:layout_marginTop="8dp"/>
+    <EditText
+        android:id="@+id/txtFechaPrevista"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Seleccione fecha"
+        android:focusable="false" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Selecciona los libros:"
+        android:textStyle="bold"
+        android:layout_marginTop="10dp"/>
+
+    <!-- Contenedor para los checkboxes de libros -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp"
+        android:background="#F5F5F5">
+        <LinearLayout
+            android:id="@+id/containerLibros"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="8dp">
+            <!-- Los CheckBox se cargarán aquí dinámicamente -->
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/btnCrearMultiple"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Registrar Préstamo Grupal"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="#4CAF50"
+        android:textColor="#FFFFFF"
+        android:onClick="cmdCrearMultiple_onClick"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#CCCCCC"
+        android:layout_marginVertical="16dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Otras acciones (ID Préstamo):"
+        android:textStyle="italic"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/txtPrestamoId"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="ID"
+            android:inputType="number" />
+
+        <Button
+            android:id="@+id/btnLeer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Leer"
+            android:onClick="cmdLeer_onClick"/>
+
+        <Button
+            android:id="@+id/btnBorrar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Borrar"
+            android:onClick="cmdBorrar_onClick"/>
+    </LinearLayout>
+
+</LinearLayout>
