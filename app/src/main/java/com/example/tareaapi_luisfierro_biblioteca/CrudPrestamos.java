@@ -135,6 +135,38 @@ public class CrudPrestamos extends AppCompatActivity {
         apiClient.deletePrestamo(Integer.parseInt(idStr), new SimpleCallback("Préstamo eliminado"));
     }
 
+    public void cmdActualizar_onClick(View v) {
+        String idStr = txtPrestamoId.getText().toString();
+        String cedula = txtUsuarioCedula.getText().toString();
+        String fecha = txtFechaPrevista.getText().toString();
+
+        if (idStr.isEmpty() || cedula.isEmpty() || fecha.isEmpty()) {
+            Toast.makeText(this, "ID, Cédula y Fecha son obligatorios para actualizar", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // Buscamos el primer libro seleccionado para la actualización individual
+        int libroId = -1;
+        for (CheckBox cb : checkBoxesLibros) {
+            if (cb.isChecked()) {
+                libroId = (Integer) cb.getTag();
+                break;
+            }
+        }
+
+        if (libroId == -1) {
+            Toast.makeText(this, "Seleccione al menos un libro", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        prestamos p = new prestamos();
+        p.setUsuario_cedula(cedula);
+        p.setFecha_devolucion_prevista(fecha);
+        p.setLibro_id(libroId);
+
+        apiClient.updatePrestamo(Integer.parseInt(idStr), p, new SimpleCallback("Préstamo actualizado exitosamente"));
+    }
+
     private void cargarLibros() {
         apiClient.getLibros(new Callback() {
             @Override

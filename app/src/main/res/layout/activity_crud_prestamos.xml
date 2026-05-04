@@ -107,6 +107,13 @@
             android:onClick="cmdLeer_onClick"/>
 
         <Button
+            android:id="@+id/btnActualizar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Actualizar"
+            android:onClick="cmdActualizar_onClick"/>
+
+        <Button
             android:id="@+id/btnBorrar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
